@@ -59,7 +59,7 @@ fi
 
 cache_key="$version|${PAPER_BUILD:-latest}|${PAPER_CHANNEL:-STABLE}|$url"
 
-if [ -f "$JAR_PATH" ] && [ -f "$VERSION_FILE" ] && [ "$(cat "$VERSION_FILE")" = "$cache_key" ]; then
+if ! is_true "${FORCE_UPDATE:-false}" && [ -f "$JAR_PATH" ] && [ -f "$VERSION_FILE" ] && [ "$(cat "$VERSION_FILE")" = "$cache_key" ]; then
   echo "Paper $version already downloaded and up to date, skipping."
   exit 0
 fi

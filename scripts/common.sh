@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
-UA="minecraft-server/1.0 (+https://github.com/your-org/minecraft-server)"
+UA="minecraft-server/1.0 (+https://github.com/isaiah76/docker-minecraft-geyser-server)"
+
+is_true() { [[ "${1:-}" =~ ^([tT][rR][uU][eE]|[yY][eE][sS]|1)$ ]]; }
 
 JAVA_REQUIREMENTS='
 0.0 16
