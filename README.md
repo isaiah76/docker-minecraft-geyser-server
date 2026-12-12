@@ -40,9 +40,11 @@ docker compose logs -f
 Set your `MC_VERSION` in the `.env`
 
 ```bash
-MC_VERSION=latest      # default: whatever Paper's newest stable version is
-MC_VERSION=1.21.10     # or to a specific release
+MC_VERSION=26.3        # a specific release (recommended)
+MC_VERSION=latest      # whatever Paper's newest stable version is
 ```
+
+**Warning:** with `latest`, any restart after a new Minecraft release upgrades your world. That upgrade cannot be undone, and the new release may need a newer Java than the image has. Pin a version and bump it on purpose, after a backup.
 
 Note: Different Minecraft versions require different minimum Java versions (Java 16 for 1.17, 17 for 1.18+, 21 for 1.20.5+, and 25 for the current 26.x line)
 
@@ -81,7 +83,7 @@ Forward the matching ports on your router/firewall if you want either player bas
 See [`.env.example`](./.env.example) for the full list:
 
 - **`MEMORY`** — default `4G`. Sets `-Xms`/`-Xmx` per Aikar's flags. Leave ~1-1.5GB headroom below your container's memory limit.
-- **`MC_VERSION`** — default `latest`. Or a specific version
+- **`MC_VERSION`** — default `latest` (the `.env.example` pins a version, see above). Or a specific version
 - **`PAPER_BUILD`** — default `latest`. Or a specific Paper build
 - **`FORCE_UPDATE`** — default `false`. Redownloads Paper + all plugins on every start while `true`
 
