@@ -28,7 +28,11 @@ fi
 echo "eula=true" >/data/eula.txt
 
 "$SCRIPT_DIR/write-server-properties.sh"
-"$SCRIPT_DIR/download-paper.sh"
+# an API outage or failed update must not keep an already installed server from starting
+if ! "$SCRIPT_DIR/download-paper.sh"; then
+  [ -f /data/paper.jar ] || exit 1
+  echo "WARN: Paper update failed, starting the existing /data/paper.jar." >&2
+fi
 "$SCRIPT_DIR/download-plugins.sh"
 mapfile -t JVM_FLAGS < <("$SCRIPT_DIR/aikar-flags.sh")
 
