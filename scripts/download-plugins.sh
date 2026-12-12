@@ -9,11 +9,11 @@ PLUGIN_DIR="/data/plugins"
 GEYSER_API="https://download.geysermc.org/v2/projects"
 mkdir -p "$PLUGIN_DIR"
 
-# fetch_plugin <jar> <url>: downloads only when the remote file is newer than the local jar.
-# A failed download keeps the existing jar; it fails only when there is no jar yet.
+# fetch_plugin <jar> <url>: downloads only when the remote file is newer than the local jar
+# (or always with FORCE_UPDATE). A failed download keeps the existing jar; it fails only when there is no jar yet.
 fetch_plugin() {
   local name="$1" url="$2" jar="$PLUGIN_DIR/$1" cond=()
-  if [ -f "$jar" ]; then
+  if [ -f "$jar" ] && ! is_true "${FORCE_UPDATE:-false}"; then
     cond=(-z "$jar")
   fi
   rm -f "$jar.tmp"

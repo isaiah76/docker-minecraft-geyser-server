@@ -83,7 +83,7 @@ See [`.env.example`](./.env.example) for the full list:
 - **`MEMORY`** — default `4G`. Sets `-Xms`/`-Xmx` per Aikar's flags. Leave ~1-1.5GB headroom below your container's memory limit.
 - **`MC_VERSION`** — default `latest`. Or a specific version
 - **`PAPER_BUILD`** — default `latest`. Or a specific Paper build
-- **`FORCE_UPDATE`** — default `false`. Redownloads Paper + all plugins next start
+- **`FORCE_UPDATE`** — default `false`. Redownloads Paper + all plugins on every start while `true`
 
 Plugins update by themselves: on each start, a plugin is downloaded again when a newer build exists. If an update fails, the existing jar is kept.
 - **`GEYSER_ENABLED`** / **`FLOODGATE_ENABLED`** / **`HURRICANE_ENABLED`** / **`SKIN_MANAGER_ENABLED`** — default `true`, set to `false` if not needed.
