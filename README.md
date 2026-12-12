@@ -6,7 +6,7 @@ Includes PaperMC, Geyser + Floodgate, Hurricane, and GeyserSkinManager
 ## Docker Usage
 
 ```bash
-docker run -d --name minecraft-server -p 25565:25565 -p 19132:19132/udp -v ./data:/data -e EULA=true -e MEMORY=4G minecraft-server
+docker run -d --name minecraft-server --stop-timeout 60 -p 25565:25565 -p 19132:19132/udp -v ./data:/data -e EULA=true -e MEMORY=4G minecraft-server
 ```
 
 Build it first if you haven't:
