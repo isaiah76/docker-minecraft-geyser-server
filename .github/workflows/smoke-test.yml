@@ -42,7 +42,7 @@ jobs:
         run: |
           timeout=300
           elapsed=0
-          until docker logs smoke 2>&1 | grep -q "Done ("; do
+          until docker logs smoke 2>&1 | grep -q "Done (.*For help"; do
             if [ "$elapsed" -ge "$timeout" ]; then
               echo "::error::Server did not finish starting within ${timeout}s"
               docker logs smoke
@@ -81,6 +81,19 @@ jobs:
             echo "OK: GeyserSkinManager-Spigot.jar (${sm_size} bytes)"
           fi
           exit $missing
+
+      - name: Verify Geyser started
+        run: |
+          # Geyser can disable itself (e.g. unsupported Minecraft version) while Paper still finishes starting
+          for _ in $(seq 1 12); do
+            if docker logs smoke 2>&1 | grep -q "\[Geyser-Spigot\] Done ("; then
+              echo "OK: Geyser started"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Geyser did not start (no '[Geyser-Spigot] Done (' in the logs)"
+          exit 1
 
       - name: Dump logs on failure
         if: failure()
