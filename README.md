@@ -88,6 +88,7 @@ See [`.env.example`](./.env.example) for the full list:
 Plugins update by themselves: on each start, a plugin is downloaded again when a newer build exists. If an update fails, the existing jar is kept.
 - **`GEYSER_ENABLED`** / **`FLOODGATE_ENABLED`** / **`HURRICANE_ENABLED`** / **`SKIN_MANAGER_ENABLED`** — default `true`, set to `false` if not needed.
 - **`PUID`** / **`PGID`** — default `1000` / `1000`. UID/GID that owns the container, match your host user
+- **`GEYSER_PORT`** — default `19132`. Host UDP port for Bedrock clients (Compose only)
 
 `server.properties` variables (`SERVER_PORT`, `MOTD`, `DIFFICULTY`, `GAMEMODE`, `MAX_PLAYERS`, `ONLINE_MODE`, `WHITE_LIST`, `PVP`, `VIEW_DISTANCE`, etc.) are only applied **on first run**, once `server.properties` exists, edit it directly.
 
