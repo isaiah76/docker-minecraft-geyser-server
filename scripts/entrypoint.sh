@@ -21,7 +21,7 @@ fi
 
 cd /data
 
-if [[ ! "${EULA:-false}" =~ ^([tT][rR][uU][eE]|[yY][eE][sS]|1)$ ]]; then
+if ! is_true "${EULA:-false}"; then
   echo "ERROR: You must accept the Minecraft EULA (https://aka.ms/MinecraftEULA) by setting -e EULA=true." >&2
   exit 1
 fi
