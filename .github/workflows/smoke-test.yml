@@ -5,6 +5,7 @@ on:
     paths:
       - Dockerfile
       - scripts/**
+      - tests/**
   schedule:
     - cron: "0 6 * * *" # daily at 06:00 UTC
   workflow_dispatch: {}
@@ -22,6 +23,9 @@ jobs:
         mc_version: ["latest", "1.21.10"]
     steps:
       - uses: actions/checkout@v7
+
+      - name: Script self-checks
+        run: bash tests/scripts.sh
 
       - name: Build image
         run: docker build -t smoke-test:local .
