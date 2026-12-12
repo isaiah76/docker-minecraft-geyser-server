@@ -14,7 +14,8 @@ if [ "$(id -u)" = "0" ]; then
     groupmod -o -g "$PGID" minecraft
     usermod -o -u "$PUID" minecraft
   fi
-  chown minecraft:minecraft /data
+  # recursive, but only touches files with the wrong owner (e.g. after a PUID/PGID change)
+  find /data \( \! -user minecraft -o \! -group minecraft \) -exec chown -h minecraft:minecraft {} +
   echo "Dropping from root to minecraft (uid=$PUID gid=$PGID)..."
   exec gosu minecraft:minecraft "$0" "$@"
 fi
