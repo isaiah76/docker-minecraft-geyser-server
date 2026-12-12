@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-UA="minecraft-server/1.0 (+https://github.com/your-org/minecraft-server)"
+UA="minecraft-server/1.0 (+https://github.com/isaiah76/docker-minecraft-geyser-server)"
 
 JAVA_REQUIREMENTS='
 0.0 16
