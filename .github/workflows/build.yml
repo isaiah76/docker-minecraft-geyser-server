@@ -19,7 +19,7 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: isaiah76/docker-minecraft-geyser-server
+  IMAGE_NAME: iceyio/docker-minecraft-geyser-server
 
 jobs:
   build:
